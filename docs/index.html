@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egypt Job Market Intelligence</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<canvas id="amb" aria-hidden="true"></canvas><div id="veil" aria-hidden="true"></div>
+<div id="stage">
+
+<!-- ============ 1 COVER ============ -->
+<section class="slide cover fadein" id="s-cover" data-act="story" data-title="Cover">
+  <div class="bgimg full" style="background-image:url(img/bg_circuit.jpg);opacity:.9"></div>
+  <div class="map abs" id="coverMap" aria-label="Egypt map with a bubble for each governorate, sized by job postings"></div>
+  <div class="brand r" style="--i:0"><img src="img/cover_mcit.png" alt="Ministry of Communications and Information Technology"><img src="img/cover_rowad.png" alt="Rowad Misr Digital"></div>
+  <div class="tag r" style="--i:1"><div class="kicker plain" style="justify-content:flex-end">DEPI graduation project</div><div class="small" style="margin-top:8px">Digital Egypt Pioneers Initiative · 2026</div></div>
+  <div class="abs" style="left:104px;top:196px;width:1000px">
+    <div class="kicker r" style="--i:2">4 job sites · 1 live report</div>
+    <h1 class="r" style="--i:3;margin-top:26px">Egypt<br>Job Market<em>Intelligence</em></h1>
+    <p class="sub r" style="--i:5">From four job sites to one Power BI report, refreshed with a single command.</p>
+  </div>
+  <div class="logos r2" style="--i:2">
+    <div class="lg"><span class="label">Data from</span><div class="tr"><img src="img/src_wuzzuf.png" alt="Wuzzuf"><img src="img/src_jooble.png" alt="Jooble"><img src="img/src_forasna.png" alt="Forasna"><img src="img/src_bayt.png" alt="Bayt"></div></div>
+    <div class="lg"><span class="label">Built with</span><div class="tr t"><img src="img/tech_python.png" alt="Python"><img src="img/tech_docker.png" alt="Docker"><img src="img/tech_minio.png" alt="MinIO"><img src="img/tech_sqlserver.png" alt="SQL Server"><img src="img/tech_powerbi.png" alt="Power BI"><img src="img/tech_airflow.png" alt="Apache Airflow"></div></div>
+  </div>
+  <aside class="notes"><p>أهلاً بيكم. إحنا فريق من 6 طلاب في مبادرة رواد مصر الرقمية، ومشروعنا اسمه Egypt Job Market Intelligence.</p><p>الفكرة ببساطة: نظام كامل بياخد إعلانات الوظائف من 4 مواقع مصرية ويحوّلها لتقرير Power BI واحد بيتحدّث بأمر واحد.</p><p>الخريطة اللي على اليمين مرسومة من داتا المشروع نفسها: كل دايرة محافظة، وحجمها على قد عدد الوظايف فيها.</p></aside>
+</section>
+
+<!-- ============ 2 THE QUESTION ============ -->
+<section class="slide" id="s-question" data-act="story" data-title="The question">
+  <div class="bgimg" style="background-image:url(img/bg_gold.jpg);opacity:.5"></div>
+  <div class="hd r"><div class="kicker">The question</div><h2 class="h-title">Where is Egypt <em>hiring</em>?</h2>
+    <p class="lead">Four job sites publish thousands of openings. Nobody can read them all, so we turned them into one picture that anyone can question. Pick who is asking:</p></div>
+  <div class="persona r" style="--i:2;margin:6px 0 26px"><div class="seg" id="personaSeg"></div></div>
+  <div class="q-cards" id="qCards"></div>
+  <p class="small dim r2" style="--i:6;margin-top:26px">Every answer is a page of the report. Tap a page name to open it in the report gallery.</p>
+  <aside class="notes"><p>السؤال اللي بنجاوب عليه: مصر بتوظّف فين وفي إيه؟ المعلومة دي موجودة، بس مفرّقة على 4 مواقع.</p><p>اختاروا حد من الفوق: خريج، صاحب شركة، صانع سياسات، أو مدرّب. كل واحد بيسأل أسئلة مختلفة، والأرقام اللي تحت طالعة من داتا المشروع.</p></aside>
+</section>
+
+<!-- ============ 3 NUMBERS ============ -->
+<section class="slide" id="s-numbers" data-act="story" data-title="The project in numbers">
+  <div class="hd r"><div class="kicker">What we built</div><h2 class="h-title">The project in <em>numbers</em></h2></div>
+  <div class="bignums" id="bigNums"></div>
+  <div class="row r2 center" style="--i:6;margin-top:30px;gap:14px;flex-wrap:wrap">
+    <span class="chip gold">183 automated tests pass</span><span class="chip teal">4 one-click commands</span><span class="chip sky">1 Airflow DAG</span><span class="chip violet">6 tools, free editions</span><span class="chip rose">share zip scans for secrets</span>
+  </div>
+  <p class="small dim r2" style="--i:7;margin-top:24px">Figures come from the project data snapshot of 29 Nov 2026 (7,010 postings). The live warehouse grows with every update.</p>
+  <aside class="notes"><p>دي الأرقام الكبيرة للمشروع: 4 مواقع، حوالي 7000 وظيفة في الـ snapshot اللي معانا، أكتر من 2300 شركة، و2179 مهارة مختلفة.</p><p>وكمان: 19 مجال شغل، 27 محافظة، تقرير من 12 صفحة، و85 measure في Power BI، وفوقهم 183 اختبار آلي.</p><p>نوّهوا إن الأرقام من snapshot يوم 29 نوفمبر، والمخزن الحي بيكبر مع كل تحديث.</p></aside>
+</section>
+
+<!-- ============ 4 TEAM ============ -->
+<section class="slide" id="s-team" data-act="story" data-title="The team">
+  <div class="bgimg" style="background-image:url(img/photo_skyline.jpg);background-position:right center;background-size:auto 100%;background-repeat:no-repeat;inset:0;opacity:.3"></div>
+  <div class="hd r"><div class="kicker">The team</div><h2 class="h-title">Six people, six <em>stages</em></h2>
+    <p class="lead">Each of us owns one part of the pipeline and presents it. Click a name or a role to edit it, and click a circle to add a photo.</p></div>
+  <div class="team" id="teamGrid"></div>
+  <div class="r2" style="--i:8;margin-top:34px"><div class="label" style="margin-bottom:12px">The talk from left to right · click an act to jump to it</div><div class="agenda" id="agenda"></div></div>
+  <aside class="notes"><p>إحنا 6، وكل واحد ماسك مرحلة من الـ pipeline وهيعرضها. الأسماء والأدوار هنا قابلة للتعديل بالضغط عليها، والدايرة بتقبل صورة.</p><p>التعديلات بتتحفظ في المتصفح على الجهاز ده بس.</p></aside>
+</section>
+
+<!-- ============ 5 ARCHITECTURE ============ -->
+<section class="slide" id="s-architecture" data-act="story" data-title="The whole system">
+  <div class="hd r"><div class="kicker">The whole system</div><h2 class="h-title">One pipeline, from site to <em>chart</em></h2></div>
+  <div class="arch" id="arch"><canvas id="archCv"></canvas></div>
+  <div class="archpanel glass r2" id="archPanel" style="--i:4"></div>
+  <aside class="notes"><p>ده المشروع كله في صورة واحدة. من اليسار: 4 مواقع، بنسحب منها ملفات JSON، نرفعها لـ MinIO في طبقة Bronze، ننضفها في Silver، نبني الـ star schema في Gold، نحمّلها على SQL Server، وPower BI بيقرا منه.</p><p>اضغطوا على أي دايرة تظهر تفاصيلها، وزرار "Open this stage" بينقلكم لشريحتها. الجزيئات المتحركة هي الداتا وهي ماشية.</p><p>تحت كل ده في أمر واحد بيشغّله كله، واختياريًا Airflow بيجدوله.</p></aside>
+</section>
+
+<!-- ============ 6 SOURCES ============ -->
+<section class="slide" id="s-sources" data-act="collect" data-title="Four job sites">
+  <div class="bgimg" style="background-image:url(img/bg_navy.jpg);opacity:.7"></div>
+  <div class="hd r row between" style="align-items:flex-end;gap:40px;margin-bottom:30px">
+    <div><div class="kicker">1 · Collect</div><h2 class="h-title">Four sites, four <em>shapes</em></h2>
+      <p class="lead">Each site is read the way it allows. Click a card to see how.</p></div>
+    <div style="width:700px;padding-bottom:8px"><div class="label" style="margin-bottom:12px">Share of the 7,010 postings</div><div class="sharebar" id="shareBar"></div>
+      <div class="row between" id="shareLegend" style="margin-top:10px;font-family:var(--mono);font-size:17px;color:var(--mute);gap:10px"></div></div>
+  </div>
+  <div class="srcgrid" id="srcGrid"></div>
+  <aside class="notes"><p>المرحلة الأولى: جمع الداتا. عندنا 4 مواقع، وكل موقع بيتقرأ بالطريقة اللي بيسمح بيها.</p><p>Wuzzuf بنفتحه بـ Selenium و BeautifulSoup. Jooble عن طريق الـ API الرسمي بتاعهم. Forasna بطلبات HTML مؤدبة، وهو أكبر مصدر عندنا. وBayt عن طريق Apify، وده مدفوع واختياري.</p><p>اضغطوا على كل كارت يظهر تفاصيله. الشريط اللي تحت بيوضح نصيب كل موقع من الـ 7010 وظيفة.</p></aside>
+</section>
+
+<!-- ============ 7 POLITE SCRAPING ============ -->
+<section class="slide" id="s-polite" data-act="collect" data-title="Polite scraping">
+  <div class="hd r"><div class="kicker">1 · Collect</div><h2 class="h-title">Scrape like a <em>guest</em>, not a bot</h2>
+    <p class="lead">Pick a server answer. The waits come from the project's own rule.</p></div>
+  <div class="polite">
+    <div class="glass pad r2" style="--i:2">
+      <div class="exs" id="polSeg" style="margin-bottom:20px"></div>
+      <div class="tl" id="polTl"><div class="ln"></div></div>
+      <div class="outcome" id="polOut"></div>
+      <div class="row center" style="gap:16px;margin-top:14px;flex-wrap:wrap">
+        <span class="label">First wait</span><button class="btn" id="polBaseMinus" aria-label="Shorter first wait">&minus;</button><b class="mono" id="polBase" style="font-size:26px;min-width:70px;text-align:center"></b><button class="btn" id="polBasePlus" aria-label="Longer first wait">+</button>
+        <span class="label" style="margin-left:14px">Retries</span><button class="btn" id="polRetMinus" aria-label="Fewer retries">&minus;</button><b class="mono" id="polRet" style="font-size:26px;min-width:34px;text-align:center"></b><button class="btn" id="polRetPlus" aria-label="More retries">+</button>
+        <span class="chip" style="margin-left:auto">limit per wait 120 s</span><button class="btn primary" id="polRun">Run again</button>
+      </div>
+    </div>
+    <div class="col r2" style="--i:3;gap:18px">
+      <div class="glass pad" style="padding:22px 28px"><h4 style="font-family:var(--serif);font-weight:400;font-size:34px;margin-bottom:10px">Rules the reader follows</h4><div class="archpanel-li" id="polRules"></div></div>
+      <div id="polCode"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>إحنا مش بنخبّي إننا scraper. الـ User-Agent ثابت وبيقول بصراحة إنه مشروع تخرج في DEPI.</p><p>لو السيرفر قال 503 أو 429 بنستنى وقت بيزيد للضعف كل مرة مع شوية عشوائية، ولو قال Retry-After بنحترمه ومش بنقصّره. ولو الوقت المطلوب أكبر من الحد، أو جاتلنا 403 أو صفحة تحقق، بنقف فورًا ومش بنحاول نلف حواليها.</p><p>جرّبوا السيناريوهات من الأزرار، والمحاكاة دي بتستخدم نفس المعادلة اللي في الكود: base × 2 أُس المحاولة + عشوائي.</p></aside>
+</section>
+
+<!-- ============ 8 SCHEMA ============ -->
+<section class="slide" id="s-schema" data-act="collect" data-title="One record shape">
+  <div class="hd r"><div class="kicker">1 · Collect</div><h2 class="h-title">One <em>shape</em> for every site</h2>
+    <p class="lead">Whatever a site calls things, every scraper saves the same record. Pick a site.</p></div>
+  <div class="row center between r" style="--i:2;margin-bottom:20px"><div class="seg" id="schSeg"></div><div class="small" id="schHow" style="max-width:860px;text-align:right"></div></div>
+  <div class="sch r2" style="--i:3">
+    <div><div class="label" style="margin-bottom:10px">What the site gives us</div><div class="kv" id="schL"></div></div>
+    <div class="arrowcol"><svg viewBox="0 0 70 70" aria-hidden="true"><path d="M8 35h50M42 18l18 17-18 17"/></svg></div>
+    <div><div class="label" style="margin-bottom:10px">What we save · <span class="teal">new fields in teal</span></div><div class="kv" id="schR"></div></div>
+  </div>
+  <p class="small dim r2" style="--i:5;margin-top:22px">The saved record is a real one from the project data (long values are shortened with …). Silver turns <span class="mono gold">source</span> + <span class="mono gold">external_id</span> into a stable job id.</p>
+  <aside class="notes"><p>المشكلة إن كل موقع بيسمّي الحاجات بشكل مختلف. Jooble بيدّيك JSON، وForasna HTML بالعربي، وBayt بيجي من Apify.</p><p>فكل scraper بيحوّل اللي بيقراه لنفس الشكل: title، company، location، type، link، posted_date، skills، وبنضيف scraped_at وsource وexternal_id.</p><p>الجانب اليمين سجل حقيقي من الداتا بتاعتنا. بعد كده Silver بيشتغل على الشكل الموحّد من غير ما يهمه جه من أنهي موقع.</p></aside>
+</section>
+
+<!-- ============ 9 BRONZE ============ -->
+<section class="slide" id="s-bronze" data-act="clean" data-title="Bronze: as scraped">
+  <div class="bgimg" style="background-image:url(img/bg_navy.jpg);opacity:.7"></div>
+  <div class="hd r"><div class="layer"><span class="medal b">B</span><div class="kicker">2 · Land &amp; clean · Bronze</div></div><h2 class="h-title">Keep it exactly <em>as scraped</em></h2></div>
+  <div class="row" style="gap:28px;align-items:flex-start">
+    <div class="r2" style="--i:2;width:800px"><div class="tree" id="tree" style="height:640px;overflow:auto"></div></div>
+    <div class="col grow r2" style="--i:3;gap:20px">
+      <div class="glass pad" id="obj" style="min-height:250px"></div>
+      <div id="bronzeCode"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>Bronze هي النسخة الخام. كل ملف JSON بيترفع على MinIO زي ما هو، من غير أي تعديل، تحت فولدر بتاريخ الـ scrape: wuzzuf/ingestion_date=...</p><p>الشجرة دي مبنية من الملفات الحقيقية: 18 ملف و9984 سجل. دوسوا على أي ملف يظهر حجمه وعدد سجلاته.</p><p>الفايدة إن أي حاجة بعد كده نقدر نعيدها من الأول: لو غيّرنا قاعدة في Silver نشغّله تاني على نفس الـ Bronze.</p></aside>
+</section>
+
+<!-- ============ 10 SILVER ============ -->
+<section class="slide" id="s-silver" data-act="clean" data-title="Silver: seven steps">
+  <div class="hd r"><div class="layer"><span class="medal s">S</span><div class="kicker">2 · Land &amp; clean · Silver</div></div><h2 class="h-title">Seven steps to <em>one clean table</em></h2></div>
+  <div class="row" style="gap:28px;align-items:flex-start">
+    <div class="steps r2" id="silverSteps" style="--i:2;width:690px"></div>
+    <div class="col grow r2" style="--i:3;gap:18px"><div id="silverCode"></div><div class="glass pad" id="silverOut" style="min-height:150px"></div></div>
+  </div>
+  <aside class="notes"><p>Silver هي القلب. بنقرا كل ملفات Bronze ونعدّي على 7 خطوات. دوسوا على أي خطوة تشوفوا الكود الحقيقي بتاعها، والسطور المهمة منوّرة.</p><p>الخطوة اللي بتحوّل "posted 13 days ago" لتاريخ حقيقي عندها تجربة صغيرة: اكتبوا أي جملة وشوفوا التاريخ اللي هيطلع.</p><p>الناتج جدولين Parquet: jobs وjob_skills.</p></aside>
+</section>
+
+<!-- ============ 11 RULES PLAYGROUND ============ -->
+<section class="slide" id="s-rules" data-act="clean" data-title="Rules playground">
+  <div class="hd r"><div class="layer"><span class="medal s">S</span><div class="kicker">2 · Land &amp; clean · Silver</div></div><h2 class="h-title">Type a job title. Watch the <em>rules</em> decide.</h2></div>
+  <div class="r2" style="--i:2"><input class="inp" id="ruleIn" type="text" autocomplete="off" spellcheck="false" placeholder="Senior Data Engineer" aria-label="Job title"></div>
+  <div class="exs r2" id="ruleEx" style="--i:3;margin:18px 0 24px"></div>
+  <div class="res r2" id="ruleRes" style="--i:4;grid-template-columns:1.2fr 1fr 1fr"></div>
+  <div class="r2" style="--i:5;margin-top:26px"><div class="label" style="margin-bottom:10px">The order the rules are tried · the first match wins</div><div class="flow" id="ruleFlow"></div></div>
+  <p class="small dim r2" style="--i:6;margin-top:22px">These are the project's real regular expressions (from <span class="mono gold">src/rules.py</span>), running in your browser. They give the same answers as the Python code on 1,800 test titles.</p>
+  <aside class="notes"><p>دي الـ rules الحقيقية بتاعتنا، شغالة في المتصفح. اكتبوا أي عنوان وظيفة بالإنجليزي أو العربي.</p><p>الترتيب: أول حاجة قواعد الإنجليزي، بعدين العربي، بعدين تصنيف الموقع نفسه، وفي الآخر قواعد إضافية. لو ولا واحدة مسكت يبقى Other.</p><p>تحت كل نتيجة بنعرض القاعدة اللي مسكت، عشان نثبت إن مفيش سحر: كله regex بنقدر نقراه ونعدّله.</p></aside>
+</section>
+
+<!-- ============ 12 IMPACT ============ -->
+<section class="slide" id="s-impact" data-act="clean" data-title="Rules impact">
+  <div class="hd r" style="margin-bottom:20px"><div class="layer"><span class="medal s">S</span><div class="kicker">2 · Land &amp; clean · Silver</div></div><h2 class="h-title">Better rules, a smaller <em>“Other”</em></h2></div>
+  <div class="row center between r2" style="--i:2;margin-bottom:16px">
+    <div class="seg" id="impSeg"></div>
+    <div class="row center" style="gap:26px"><div style="text-align:right"><div class="label">“Other” share</div><div class="num" id="impOther" style="font-size:84px;line-height:1;color:var(--gold2)"></div></div><div class="small" id="impNote" style="max-width:520px"></div></div>
+  </div>
+  <div id="impBars" class="r2" style="--i:3"></div>
+  <aside class="notes"><p>الرسمة دي نفس الـ 7010 وظيفة متصنفة مرتين: مرة بالقواعد الأولى ومرة بالقواعد الحالية.</p><p>"Other" نزلت من 18.2% لـ 2.1%. ضفنا مجالات جديدة زي General Business وLabor & Trades وHospitality وCustomer Service من كلمات حقيقية في العناوين.</p><p>وبصراحة: الـ seniority لسه حوالي 70% Unspecified، لأن أغلب العناوين مش بتقول المستوى أصلاً. ده حد في الداتا مش في الكود.</p></aside>
+</section>
+
+<!-- ============ 13 DEDUPE ============ -->
+<section class="slide" id="s-dedupe" data-act="clean" data-title="Duplicates">
+  <div class="hd r" style="margin-bottom:24px"><div class="layer"><span class="medal s">S</span><div class="kicker">2 · Land &amp; clean · Silver</div></div><h2 class="h-title">Same job on <em>two sites?</em></h2>
+    <p class="lead">One copy stays, by a fixed priority. Try it on the right.</p></div>
+  <div class="row" style="gap:28px;align-items:flex-start">
+    <div class="glass pad r2" style="--i:2;width:620px"><div class="label" style="margin-bottom:16px">From raw files to jobs</div><div id="funnel"></div></div>
+    <div class="grow col r2" style="--i:3;gap:18px">
+      <div class="exs" id="ddPre"></div>
+      <div class="row" style="gap:18px" id="ddCards"></div>
+      <div class="glass pad" id="ddVerdict" style="min-height:150px"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>بدأنا بـ 9984 سجل في 18 ملف. بعد ما شلنا نفس الرابط المتكرر (الأحدث بيكسب) بقوا 7055، وبعد ما كل وظيفة بقى ليها id واحد 7050، وبعد ما شلنا نفس الوظيفة من موقعين بقوا 7010.</p><p>القاعدة: نفس العنوان في نفس الشركة من موقعين، النسخة اللي موقعها أعلى في الأولوية هي اللي تفضل: Wuzzuf، بعدين Bayt، Jooble، Forasna.</p><p>وبنحافظ على حاجتين: نفس الموقع ما بنضمّش وظايفه (شركة ممكن تنشر نفس العنوان مرتين فعلاً)، والشركة المخفية Confidential ما بتتطابقش. وبصراحة العنوان العربي بس مش بيتطابق بين المواقع.</p></aside>
+</section>
+
+<!-- ============ 14 GOLD ============ -->
+<section class="slide" id="s-gold" data-act="clean" data-title="Gold: star schema">
+  <div class="hd r" style="margin-bottom:22px"><div class="layer"><span class="medal g">G</span><div class="kicker">2 · Land &amp; clean · Gold</div></div><h2 class="h-title">Gold: a <em>star</em> for Power BI</h2></div>
+  <div class="row" style="gap:28px;align-items:flex-start">
+    <div class="r2" style="--i:2;width:1000px"><div class="afw" id="goldImg" style="background:#fff"></div><p class="small dim" style="margin-top:10px">Screenshot of the diagram in SQL Server. Click a table.</p></div>
+    <div class="col grow r2" style="--i:3;gap:18px"><div class="glass pad" id="goldInfo" style="min-height:300px"></div><div class="glass pad" id="keyDemo"></div></div>
+  </div>
+  <aside class="notes"><p>ده الـ star schema في SQL Server، والصورة screenshot حقيقية من الداتابيس بتاعتنا: fact_jobs في النص، ومعاها fact_job_skills، وحواليهم dim_company وdim_location وdim_date وdim_skill.</p><p>دوسوا على أي جدول يظهر أعمدته وعدد صفوفه. والمفاتيح مش أرقام عشوائية: هي hash للقيمة بعد ما بنصغّرها، فـ SQL وsql بيطلعوا نفس المفتاح.</p><p>جرّبوا في الصندوق اللي تحت. المفتاح ثابت في كل تشغيل، فـ Power BI مش بيتلخبط لما نعمل refresh.</p></aside>
+</section>
+
+
+<!-- ============ 15 MERGE ============ -->
+<section class="slide" id="s-merge" data-act="model" data-title="Load: all or nothing">
+  <div class="hd r" style="margin-bottom:22px"><div class="kicker">3 · Warehouse &amp; model · Load</div><h2 class="h-title">Load it <em>all or nothing</em></h2>
+    <p class="lead">One transaction rebuilds SQL Server. Run it, then try to break it.</p></div>
+  <div class="mg">
+    <div class="col r2" style="--i:2;gap:14px">
+      <div class="steps c" id="mgSteps"></div>
+      <div class="row" style="gap:12px;flex-wrap:wrap" id="mgBtns"></div>
+      <p class="small" style="font-size:20px;line-height:1.42;margin-top:4px"><b>Why clear first?</b> Gold is rebuilt from all of bronze on every run, and MERGE alone never deletes. A job removed as a duplicate would stay in SQL Server for ever, so we clear and reload inside one transaction.</p>
+    </div>
+    <div class="col r2" style="--i:3;gap:16px">
+      <div class="glass pad" style="padding:20px 24px">
+        <div class="row between center"><div class="label">SQL Server · JobMarketDW</div><span class="chip" id="mgState">committed</span></div>
+        <div class="mgt-grid" id="mgTiles"></div>
+        <div class="mgmsg" id="mgMsg"></div>
+      </div>
+      <div id="mgCode"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>دي مرحلة تحميل الداتا من MinIO لـ SQL Server، والفكرة الأساسية فيها إن كله في transaction واحدة: يا بتنجح كلها، يا بترجع زي ما كانت.</p><p>الخطوات بالترتيب: بنقرا الـ 6 جداول من bucket الـ gold، وبنفتح اتصال من غير autocommit، وبنمسح الجداول القديمة من الأولاد للأهل عشان الـ foreign keys ما تعملش مشكلة، وبعدين MERGE لكل جدول: الأبعاد الأول وبعدها الحقائق. والنصوص الطويلة بتتقص وبتتعمل لها CAST عشان ما يحصلش خطأ truncation. وفي الآخر commit، ولو أي حاجة فشلت بيحصل rollback.</p><p>جرّبوا الأزرار: Run بيشغّل التحميل كله، وFail at fact_jobs بيوريكم إن الجداول بترجع زي ما كانت، وGold is empty بيوريكم الحماية: لو fact_jobs فاضي ما بنمسحش الـ warehouse.</p></aside>
+</section>
+
+<!-- ============ 16 POWER BI MODEL ============ -->
+<section class="slide" id="s-model" data-act="model" data-title="Power BI model">
+  <div class="hd r" style="margin-bottom:22px"><div class="kicker">3 · Warehouse &amp; model · Power BI</div><h2 class="h-title">A model that <em>explains itself</em></h2></div>
+  <div class="row" style="gap:28px;align-items:flex-start">
+    <div class="r2" style="--i:2;width:940px"><div class="afw" id="modelImg" style="background:#E1DFDD"></div>
+      <div class="row between center" style="margin-top:12px"><p class="small dim">Screenshot of the model view in Power BI Desktop. Click a table.</p></div>
+      <div class="rels" id="modelRels"></div></div>
+    <div class="col grow r2" style="--i:3"><div class="glass pad" id="modelInfo" style="min-height:560px"></div></div>
+  </div>
+  <aside class="notes"><p>ده الـ model في Power BI Desktop، والصورة screenshot حقيقية من الملف بتاعنا. في النص جدول Jobs، وحواليه الأبعاد: Employers وLocations وCalendar، وعلى الشمال Job Skills وSkills.</p><p>كل الجداول في وضع Import، وبتقرا من SQL Server عن طريق parameter اسمه ServerName وparameter تاني DatabaseName، فأي زميل يغيّر السيرفر من مكان واحد.</p><p>العيون المشطوبة في الصورة معناها إن المفاتيح مخفية عن اللي بيبني الصفحات. والعلاقة الوحيدة اللي بتشتغل في الاتجاهين هي Job Skills لـ Jobs، عشان لما تختار مهارة تتفلتر الوظايف. دوسوا على أي جدول يظهر تفاصيله.</p></aside>
+</section>
+
+<!-- ============ 17 DAX ============ -->
+<section class="slide" id="s-dax" data-act="model" data-title="85 DAX measures">
+  <div class="hd r" style="margin-bottom:20px"><div class="kicker">3 · Warehouse &amp; model · DAX</div><h2 class="h-title"><em>85</em> measures, one table</h2>
+    <p class="lead">Every number in the report is a measure. Pick a folder, then a measure.</p></div>
+  <div class="dx">
+    <div class="col r2" style="--i:2;gap:14px">
+      <input class="inp sm" id="dxQ" placeholder="Search the 85 measures" aria-label="Search measures" spellcheck="false" autocomplete="off">
+      <div class="exs sm" id="dxF"></div>
+      <div class="dxlist" id="dxList"></div>
+      <div class="stats4" id="dxStats"></div>
+    </div>
+    <div class="glass pad r2" style="--i:3" id="dxDetail"></div>
+  </div>
+  <aside class="notes"><p>كل رقم في التقرير هو measure مكتوب بـ DAX، وكلهم في جدول واحد اسمه _Measures، مقسومين على 7 folders: Volume وTime وSkills وHealth وInsights وRankings and map وPerformance.</p><p>اختاروا folder وبعدين measure يظهر الكود الحقيقي بتاعه والوصف اللي كتبناه فوقه. تحت الكود هتلاقوا الـ measures اللي بيناديها، واللي بتناديه. مثلاً Total Jobs بتستخدمه 35 measure تانية، فهو أساس الموديل.</p><p>الـ measures اللي ليها وصف في الكود الأصلي بس هي اللي بيظهر لها وصف هنا، والباقي بيظهر من غير وصف، ومفيش حاجة مخترعة.</p></aside>
+</section>
+
+<!-- ============ 18 PBIP ============ -->
+<section class="slide" id="s-pbip" data-act="model" data-title="Report as code">
+  <div class="hd r" style="margin-bottom:20px"><div class="kicker">3 · Warehouse &amp; model · Power BI project</div><h2 class="h-title">The report is <em>just files</em></h2>
+    <p class="lead" style="max-width:1500px">A PBIP project is plain text, so it can be generated, compared and checked. Click a file.</p></div>
+  <div class="pbp">
+    <div class="tree sm r2" style="--i:2" id="pbTree"></div>
+    <div class="col r2" style="--i:3;gap:14px"><div id="pbCode"></div><div class="glass pad" id="pbNote" style="padding:18px 24px"></div></div>
+  </div>
+  <aside class="notes"><p>التقرير عندنا مش ملف pbix مقفول، ده مشروع PBIP: مجلدات وملفات نصية. كل صفحة وكل visual هو ملف JSON، والـ model نفسه ملفات TMDL.</p><p>دوسوا على أي ملف تشوفوا جزء حقيقي منه. المهم إن الملفات دي نص، فنقدر نولّدها بكود Python، ونراجعها، ونقارن نسختين. وفي مجلد _builder فيه 13 سكريبت بيبنوا التقرير كله والـ model والثيم.</p><p>ولو حد عايز يفتح المشروع بنفسه: يفتح ملف JobMarket.pbip، والخطوات مكتوبة في README_POWERBI.md.</p></aside>
+</section>
+
+<!-- ============ 18b POWER BI DESKTOP ============ -->
+<section class="slide" id="s-desktop" data-act="show" data-title="Built in Power BI Desktop">
+  <div class="hd r" style="margin-bottom:18px"><div class="kicker">4 · Report &amp; insights · Power BI Desktop</div><h2 class="h-title">Built in <em>Power BI Desktop</em></h2>
+    <p class="lead" style="max-width:1600px">Real screenshots from our own build, in the order we did it. Click a step.</p></div>
+  <div class="gal gal2 r2" style="--i:2">
+    <div class="list" id="dkList"></div>
+    <div><div class="frame"><div class="bar2"><i></i><i></i><i></i></div><div id="dkShot" class="dkshot"></div></div></div>
+    <div class="info" id="dkInfo"></div>
+  </div>
+  <aside class="notes"><p>دي لقطات حقيقية من Power BI Desktop على جهازنا أثناء بناء التقرير، مش mock-ups. بالترتيب اللي عملناه: بنعمل Get data من SQL Server، بنختار قاعدة JobMarketDW بوضع Import، بنحمّل جداول الـ gold، وبنراجع العلاقات في Manage relationships، وبنكتب measures بـ DAX، وبنبني أول visuals ونضيف فلتر Top N، وبعدين الصفحة الرئيسية وصفحة Explorer بعد ما اتصممت.</p><p>اضغطوا على أي خطوة تشوفوا اللقطة بتاعتها. ملاحظة: اللقطات من نسخة سابقة من التقرير، فالأرقام اللي فيها (مثلًا 6,893) هي أرقام قاعدة البيانات وقت التصوير، والتقرير الحالي فيه 12 صفحة.</p></aside>
+</section>
+
+
+<!-- ============ 19 REPORT ============ -->
+<section class="slide" id="s-report" data-act="show" data-title="The report: 12 pages">
+  <div class="hd r" style="margin-bottom:20px"><div class="kicker">4 · Report &amp; insights</div><h2 class="h-title">Twelve pages, <em>one story</em></h2></div>
+  <div class="gal r2" style="--i:2">
+    <div class="list" id="galList"></div>
+    <div><div class="frame"><div class="bar2"><i></i><i></i><i></i></div><div id="galShot"></div></div><p class="small dim" id="galCap" style="margin-top:10px"></p></div>
+    <div class="info" id="galInfo"></div>
+  </div>
+  <aside class="notes"><p>ده التقرير نفسه: 12 صفحة، 371 visual. الصفحة الأولى Cover فيها اللوجوهات، وبعدها Home بالأرقام الكبيرة والتنقل، وبعدين صفحات التحليل: Overview وTrends وRoles وEmployers وGeography وSkills، وصفحة Tech Spotlight للوظايف التقنية بس، وExplorer جدول بكل الوظايف، وData &amp; Refresh لجودة الداتا، وآخر صفحة Performance لأداء التحديث.</p><p>اضغطوا على أي صفحة من القايمة. على اليمين هتلاقوا عدد الـ visuals الحقيقي من ملفات التقرير، وأنواعها، والـ measures اللي بتستخدمها الصفحة دي.</p><p>الصور دي معاينة بترسمها أدوات المشروع بنفس تصميم الصفحة والداتا بتاعت الـ snapshot، والتقرير الحقيقي بيرسمها Power BI. وصفحة Performance مفيهاش صورة لأنها بتتملي بعد أول تحديث، ولو حطيتوا صورتها في شريحة Performance هتظهر هنا.</p></aside>
+</section>
+
+<!-- ============ 20 DESIGN ============ -->
+<section class="slide" id="s-design" data-act="show" data-title="Colours from the logos">
+  <div class="bgimg" id="dsBg" style="background-image:url(img/bg_aurora.jpg);opacity:.6"></div>
+  <div class="hd r" style="margin-bottom:22px"><div class="kicker">4 · Report &amp; insights</div><h2 class="h-title">Colours taken from the <em>logos</em></h2>
+    <p class="lead">One theme file styles every page. Click a colour to copy it, or try a backdrop.</p></div>
+  <div class="dsg">
+    <div class="r2" style="--i:2">
+      <div class="label" style="margin-bottom:12px">Twelve data colours, in the order charts use them</div><div class="sw s" id="swData"></div>
+      <div class="label" style="margin:24px 0 12px">Surfaces and text</div><div class="sw s" id="swUi"></div>
+    </div>
+    <div class="col r2" style="--i:3;gap:18px">
+      <div class="glass pad" style="padding:22px 28px" id="dsType"></div>
+      <div class="glass pad" style="padding:22px 28px"><div class="label" style="margin-bottom:12px">Backdrops · click to try one on this slide</div><div class="bgpick" id="bgPick"></div></div>
+    </div>
+  </div>
+  <aside class="notes"><p>الألوان مش عشوائية، واخدينها من اللوجوهات نفسها: ذهبي ورمادي غامق وتركواز وبنفسجي وغيرهم. الثيم كله في ملف واحد اسمه JobMarketLuxe.json، ولما بنغيّر لون هنا بيتغيّر في الـ 12 صفحة.</p><p>اضغطوا على أي لون ينسخ الكود بتاعه، وجرّبوا الخلفيات من الصور الصغيرة تحت، هتتغيّر خلفية الشريحة دي فورًا.</p><p>الخطوط والأحجام على اليمين مكتوبة في نفس ملف الثيم.</p></aside>
+</section>
+
+<!-- ============ 21 DASHBOARD ============ -->
+<section class="slide" id="s-dashboard" data-act="show" data-title="Live dashboard">
+  <div class="hd r row between" style="align-items:flex-end;margin-bottom:18px"><div><div class="kicker">4 · Report &amp; insights</div><h2 class="h-title">Click anything, <em>everything</em> answers</h2></div>
+    <div class="row center" style="gap:14px;padding-bottom:10px"><span class="small" id="dbFilt">No filter</span><button class="btn" id="dbClear" type="button">Clear filters</button></div></div>
+  <div class="dash r2" style="--i:2" id="dash"></div>
+  <p class="small dim r2" style="--i:5;margin-top:12px">A small copy of how the report behaves, drawn from the project’s own data: 7,010 postings, the top 40 employers and the top 48 skills. Click a bar, a week or a source.</p>
+  <aside class="notes"><p>دي نسخة مصغّرة من سلوك التقرير، بتشتغل على داتا المشروع الحقيقية: 7010 وظيفة. دوسوا على أي شريط: مجال، محافظة، مستوى وظيفي، أسبوع، مصدر، مهارة أو شركة، وكل اللوحات التانية بتتحدّث على طول، زي ما بيحصل في Power BI بالظبط.</p><p>جرّبوا مثلًا: اختاروا Data &amp; Analytics وبعدين Cairo، وشوفوا المهارات والشركات اللي بتتغيّر. وزرار Clear filters بيرجّع كل حاجة.</p><p>لاحظوا إن اللوحة اللي بتختاروا منها بتفضل تعرض كل الاختيارات عشان تقدروا تضيفوا عليها.</p></aside>
+</section>
+
+<!-- ============ 22 MAP ============ -->
+<section class="slide" id="s-map" data-act="show" data-title="Where the jobs are">
+  <div class="hd r" style="margin-bottom:18px"><div class="kicker">4 · Report &amp; insights · Geography</div><h2 class="h-title">Where the <em>jobs</em> are</h2></div>
+  <div class="row r2" style="--i:2;gap:28px;align-items:flex-start">
+    <div class="mapwrap" id="mapHost" style="width:824px;height:740px"><div class="tip" id="mapTip"></div></div>
+    <div class="col grow" style="gap:16px">
+      <div class="glass pad" style="padding:20px 24px">
+        <div class="row center" style="gap:14px;flex-wrap:wrap"><span class="label">Field</span><select class="inp sm" id="mapField" aria-label="Field"></select></div>
+        <div class="label" style="margin:14px 0 8px">Source</div><div class="exs sm" id="mapSrc"></div>
+      </div>
+      <div class="glass pad" style="padding:22px 26px" id="mapInfo"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>الخريطة مرسومة من داتا المشروع: كل دايرة محافظة، وحجمها على قد عدد الوظايف. حركوا الماوس على أي دايرة يظهر العدد، واضغطوا عليها تظهر تفاصيل المحافظة على اليمين.</p><p>تقدروا تفلتروا بالمجال أو بالموقع اللي نزلت منه الوظيفة. هتلاحظوا إن القاهرة والجيزة بفارق كبير عن الباقي، وبعدهم الشرقية والإسكندرية. والوظايف اللي مكانها Remote أو خارج مصر أو مش معروف مش على الخريطة لأن ملهاش إحداثيات.</p></aside>
+</section>
+
+<!-- ============ 23 SKILLS ============ -->
+<section class="slide" id="s-skills" data-act="show" data-title="Skills network">
+  <div class="hd r" style="margin-bottom:18px"><div class="kicker">4 · Report &amp; insights · Skills</div><h2 class="h-title">Skills that <em>travel together</em></h2></div>
+  <div class="row r2" style="--i:2;gap:28px;align-items:flex-start">
+    <div class="graph" id="netHost" style="width:1040px;height:740px"></div>
+    <div class="col grow" style="gap:16px">
+      <div class="glass pad gl" style="padding:20px 24px"><div class="label" style="margin-bottom:10px">Category · click to focus</div><div class="legend" id="netLegend"></div></div>
+      <div class="glass pad" style="padding:22px 26px" id="netInfo"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>الشبكة دي بتوضّح المهارات اللي بتتطلب مع بعض في نفس الإعلان. كل دايرة مهارة، وحجمها على قد عدد الوظايف اللي بتذكرها، واللون هو التصنيف، والخط بين مهارتين معناه إنهم ظهروا مع بعض في إعلانات.</p><p>دوسوا على أي مهارة يظهر أكتر المهارات اللي بتيجي معاها وعددها. مثلًا SQL وPython هم أقوى رابط في الشبكة. ودوسوا على تصنيف من اليمين تركّزوا عليه.</p><p>الشبكة فيها أكتر 48 مهارة مذكورة، مش الـ 2179 كلهم، عشان تفضل واضحة.</p></aside>
+</section>
+
+
+<!-- ============ 24 COMMANDS ============ -->
+<section class="slide" id="s-commands" data-act="run" data-title="Four commands">
+  <div class="hd r" style="margin-bottom:20px"><div class="kicker">6 · Run &amp; trust · Commands</div><h2 class="h-title">Four commands, <em>nothing else</em></h2>
+    <p class="lead" style="max-width:1560px">A teammate never opens a code file. Pick a command, switch its options on, and read what it will do.</p></div>
+  <div class="cmds r2" style="--i:2">
+    <div class="cmdlist" id="cmList"></div>
+    <div class="col" style="gap:14px;min-width:0">
+      <div class="glass pad" style="padding:20px 28px" id="cmInfo"></div>
+      <div class="term sm" id="cmTerm"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>ده الجزء اللي يهم أي زميل هيشغّل المشروع. في 4 أوامر بس، كلهم ملفات cmd بنضغط عليها دبل كليك أو نكتبها في PowerShell: setup.cmd مرة واحدة على أي جهاز جديد، check.cmd بيقول إيه جاهز وإيه ناقص ومابيغيّرش حاجة، update.cmd بيجيب وظايف جديدة ويحمّلها ويعيد بناء الـ warehouse، وshare.cmd بيعمل zip آمن نبعته لزميل.</p><p>اختاروا أي أمر من الشمال، وشغّلوا الـ options بالضغط عليها، والأمر المكتوب بيتغيّر قدامكم، وتحته الخطوات اللي هيعملها بالترتيب. الخطوات دي نفس رسايل الأوامر الحقيقية.</p><p>أمثلة: update.cmd --skip-scrape بيحمّل الملفات الجديدة من غير ما يعمل scraping، وupdate.cmd --scrape-only بالعكس بيجمع بس. ولو ضغطتوا Ctrl+C مرة واحدة بيحفظ اللي اتجمع ويكمّل التحميل، ومرتين بيخرج. وموقع واحد لو فشل ما بيوقّفش الباقي. وقبل ما يبدأ أي scraping بيتأكد إن MinIO وSQL Server شغالين، عشان نعرف المشكلة في ثواني مش بعد ساعات.</p></aside>
+</section>
+
+<!-- ============ 25 AIRFLOW ============ -->
+<section class="slide" id="s-airflow" data-act="run" data-title="Airflow schedule">
+  <div class="hd r" style="margin-bottom:16px"><div class="kicker">6 · Run &amp; trust · Schedule</div><h2 class="h-title">Every night at <em>03:00</em>, by itself</h2></div>
+  <div class="r2" style="--i:2"><div class="afw" id="afImg" style="background:#fff"></div></div>
+  <div class="afb r2" style="--i:3">
+    <div class="glass pad" id="afInfo" style="padding:18px 26px"></div>
+    <div id="afCode" style="min-width:0"></div>
+  </div>
+  <aside class="notes"><p>دي شاشة Airflow الحقيقية بتاعتنا، الـ graph بتاع الـ DAG اللي اسمه job_market_daily. بيشتغل كل يوم الساعة 3 الفجر من غير ما حد يضغط حاجة: جدول الـ cron هو 0 3 * * *.</p><p>اضغطوا على أي رقم في الصورة. أول حاجة بيتعمل scraping لـ Jooble لأنه API ومش محتاج متصفح. وبعدين مفتاح اسمه browser_scrapers_enabled بيقرا متغيّر في Airflow، ولو مقفول بيتخطّى مواقع المتصفح، وده سبب إنه لونه وردي في الصورة: الـ container الجاهز بتاع Airflow مفيهوش Google Chrome. وبعدها التحميل: bronze وsilver وgold وSQL Server.</p><p>ملاحظة مهمة: الصورة بتوريكم التحميل في 4 مهام منفصلة، لكن ملف الـ DAG اللي في الـ zip بيجمعهم في مهمة واحدة اسمها load_and_rebuild بتشغّل نفس الخطوات. والـ code على اليمين هو ملف الـ DAG الحقيقي.</p></aside>
+</section>
+
+<!-- ============ 26 PERFORMANCE ============ -->
+<section class="slide" id="s-perf" data-act="run" data-title="Performance log">
+  <div class="hd r" style="margin-bottom:20px"><div class="kicker">6 · Run &amp; trust · Performance</div><h2 class="h-title">Every update <em>measures itself</em></h2>
+    <p class="lead" style="max-width:1560px">Each stage saves its seconds, CPU, memory and threads to SQL Server, and the Performance page reads them. We show no numbers here, because they depend on each PC.</p></div>
+  <div class="pf r2" style="--i:2">
+    <div class="col" style="gap:16px;min-width:0">
+      <div class="glass pad" style="padding:20px 26px"><div class="label" style="margin-bottom:12px">Stages that are recorded · one row per stage, per update</div><div class="stagebars" id="pfStages"></div></div>
+      <div class="glass pad" style="padding:18px 26px"><div class="label" style="margin-bottom:10px">Columns saved for every stage</div><div class="chipwrap" id="pfCols"></div></div>
+      <div class="lis" id="pfFacts"></div>
+    </div>
+    <div class="col" style="gap:14px;min-width:0">
+      <div class="drop" id="pfDrop" role="button" tabindex="0" aria-label="Add a screenshot of the Performance page"></div>
+      <div class="row" style="gap:12px"><button class="btn" id="pfPick" type="button">Choose a screenshot</button><button class="btn" id="pfClear" type="button">Remove it</button><input id="pfFile" type="file" accept="image/*" hidden></div>
+      <p class="small dim" id="pfNote"></p>
+    </div>
+  </div>
+  <aside class="notes"><p>كل مرة بنعمل update، كل مرحلة بتسجّل نفسها: كام ثانية خدت، ونسبة الـ CPU، والـ RAM، وعدد الـ threads، وكام صف طلّعت. الأرقام دي بتتحفظ في جدول في SQL Server وصفحة Performance في التقرير بتقراه.</p><p>مش حاطين أرقام هنا قصدًا، لأن الأرقام الصحيحة هي اللي طلعت على جهازكم. بعد أول update اعملوا Refresh في Power BI وافتحوا صفحة Performance وخدوا screenshot، وحطوه في المربع ده. هيتحفظ في المتصفح وهيظهر كمان في معرض صفحات التقرير.</p><p>وفيه حاجتين مهمين: لو SQL Server مش شغّال، التسجيل بيتخطّى والـ update بيكمّل عادي، ولو مكتبة psutil مش متسطّبة بتتسجّل الثواني بس.</p></aside>
+</section>
+
+<!-- ============ 27 TESTS ============ -->
+<section class="slide" id="s-tests" data-act="run" data-title="Tests">
+  <div class="hd r row between" style="align-items:flex-end;margin-bottom:18px"><div><div class="kicker">6 · Run &amp; trust · Tests</div><h2 class="h-title"><em>184</em> tests guard the rules</h2></div>
+    <div class="stats4 tss" id="tsStats"></div></div>
+  <div class="ts r2" style="--i:2">
+    <div class="col" style="gap:14px;min-width:0">
+      <div class="tsg" id="tsGroups"></div>
+      <div class="glass pad" style="padding:16px 22px">
+        <div class="row between center" style="gap:12px"><div class="label">Recorded run · one dot per test</div><button class="btn s" id="tsPlay" type="button">Replay</button></div>
+        <div class="dots" id="tsDots"></div>
+        <div class="mono small tsl" id="tsLive"></div>
+      </div>
+    </div>
+    <div class="glass pad col" style="gap:10px;min-width:0;padding:20px 26px" id="tsDetail"></div>
+  </div>
+  <aside class="notes"><p>المشروع فيه 184 اختبار تلقائي بتتشغّل بأمر pytest. الاختبارات دي هي اللي بتضمن إن القواعد ما بتتكسرش لما حد يعدّل في الكود: التواريخ النسبية، والـ seniority، والمجالات، والمهارات، وتفادي التكرار، والـ scrapers، وتحميل الـ warehouse، وخطوات setup.</p><p>اضغطوا على أي مجموعة من الـ 6 تشوفوا أسماء الاختبارات الحقيقية فيها، وتحتها اختبار واحد حقيقي مكتوب بالكود. وزرار Replay بيعيد تشغيل نتيجة تشغيل حقيقي سجّلناه: كل نقطة اختبار، و183 نجحوا.</p><p>الاختبار الواحد اللي اتخطّى اسمه load casts text parameters، لأنه محتاج مكتبة pyodbc وملف ODBC على الجهاز، والجهاز اللي سجّلنا عليه ما كانش فيه. على جهاز فيه الـ ODBC driver بيتشغّل. وده تشغيل مسجّل مش تشغيل لايف، وزرار Replay بيعيد عرضه بس.</p></aside>
+</section>
+
+<!-- ============ 28 SAFE ZIP ============ -->
+<section class="slide" id="s-share" data-act="run" data-title="One safe zip">
+  <div class="hd r" style="margin-bottom:20px"><div class="kicker">6 · Run &amp; trust · Sharing</div><h2 class="h-title">One zip, <em>no secrets</em></h2>
+    <p class="lead" style="max-width:1560px">share.cmd packs the project for a teammate, and first searches every file for the secrets in your .env.</p></div>
+  <div class="zip r2" style="--i:2">
+    <div class="col" style="gap:12px;min-width:0"><div class="filelist" id="zpList"></div></div>
+    <div class="col" style="gap:14px;min-width:0">
+      <div class="row" style="gap:12px;flex-wrap:wrap" id="zpBtns"></div>
+      <div class="term sm" id="zpTerm"></div>
+      <div class="stats4" id="zpStats" style="margin-top:0"></div>
+      <div class="scan" id="zpScan"></div>
+    </div>
+  </div>
+  <aside class="notes"><p>لما نبعت المشروع لزميل، مفيش أي حاجة سرية تروح معاه. share.cmd بيعمل zip واحد، وبيسيب برّه: ملف .env اللي فيه الباسوردات ومفاتيح الـ API، ومجلد .venv، والـ caches، والـ logs، وملفات pbix إلا لو طلبنا.</p><p>الأهم: قبل ما يكتب الـ zip، بيفتّش في كل ملف داخل فيه عن قيم المفاتيح الموجودة في .env. لو لقى واحدة، ما بيعملش الـ zip خالص وبيقولك اسم الملف. اضغطوا على زرار تسريب مفتاح تجريبي وشوفوا الرفض، وبعدين اشيلوه وجرّبوا تاني. المفتاح هنا مفتاح وهمي لأغراض العرض بس، لكن النصوص هي نفس رسايل السكربت.</p><p>الأرقام اتقاست على الحزمة بتاعتنا: 712 ملف، وبدون الداتا 694.</p></aside>
+</section>
+
+
+<!-- ============ 29 LESSONS ============ -->
+<section class="slide" id="s-lessons" data-act="close" data-title="What we learned">
+  <div class="hd r" style="margin-bottom:22px"><div class="kicker">7 · Close · Lessons</div><h2 class="h-title">Eight things we <em>learned</em></h2></div>
+  <div class="flips r2" style="--i:2" id="lsGrid"></div>
+  <aside class="notes"><p>دي 8 دروس طلعنا بيها من المشروع، وكلها حاجات حصلت فعلًا مش كلام عام. اضغطوا على أي كارت يتقلب وتشوفوا التفاصيل، وبعض الكروت فيها زرار بيودّيكم للشريحة اللي بتوضّح الموضوع.</p><p>اختاروا اتنين أو تلاتة بس تحكوهم بالتفصيل، مش لازم الـ 8. اللي بيعجب الناس عادة: إن المفاتيح لازم ما تتغيّرش بين كل تشغيل، وإن التحميل كله أو ولا حاجة، وإننا بنقول لما التاريخ تقريبي، وإن رقم 18.2% في مجال Other نزل لـ 2.1% وإننا بنطبع النسبة دي في كل تشغيل.</p></aside>
+</section>
+
+<!-- ============ 30 ROADMAP ============ -->
+<section class="slide" id="s-roadmap" data-act="close" data-title="What comes next">
+  <div class="hd r" style="margin-bottom:20px"><div class="kicker">7 · Close · Next</div><h2 class="h-title">Where it could go <em>next</em></h2>
+    <p class="lead" style="max-width:1560px">The first column is what works today. The other two are ideas, not promises. Click one to read why.</p></div>
+  <div class="road r2" style="--i:2" id="rdGrid"></div>
+  <aside class="notes"><p>العمود الأول هو اللي شغّال النهارده فعلًا في المشروع. العمودين التانيين أفكار لسه ما اتنفّذتش، وبنقول كده بصراحة: دي مش وعود، دي اتجاهات منطقية بنشوفها.</p><p>اضغطوا على أي فكرة تشوفوا ليه. أقوى فكرتين: نخلّي مواقع المتصفح تشتغل جوّه Airflow بإننا نبني image فيه Chrome، ونقلّل نسبة الـ Unspecified في الـ seniority اللي حوالي 70% لأن أغلب الإعلانات مابتقولش المستوى. وكود dubizzle موجود فعلًا في المشروع بس مش مصدر أساسي.</p></aside>
+</section>
+
+<!-- ============ 31 DEMO CHECKLIST ============ -->
+<section class="slide" id="s-demo" data-act="close" data-title="Live demo checklist">
+  <div class="hd r row between" style="align-items:flex-end;margin-bottom:22px"><div><div class="kicker">7 · Close · Live demo</div><h2 class="h-title">The <em>live demo</em>, in order</h2></div>
+    <div class="row center" style="gap:16px;padding-bottom:10px"><span class="mono gold" id="dmCount" style="font-size:30px"></span><button class="btn" id="dmReset" type="button">Reset ticks</button></div></div>
+  <div class="dm2 r2" style="--i:2">
+    <div class="col" style="gap:12px;min-width:0"><div class="label">Before you start</div><div class="col" id="dmPre" style="gap:12px"></div></div>
+    <div class="col" style="gap:12px;min-width:0"><div class="label">On stage</div><div class="col" id="dmLive" style="gap:12px"></div></div>
+  </div>
+  <p class="small dim r2" style="--i:4;margin-top:16px">Ticks stay in this browser. The arrow next to a step opens the slide that shows the same thing, in case a live step fails.</p>
+  <aside class="notes"><p>دي قايمة الديمو اللايف بالترتيب. اللي قبل ما نبدأ: Docker شغّال عشان MinIO، وSQL Server شغّال، وملف Power BI مفتوح، والعرض ده على fullscreen. وعلى المسرح 6 خطوات: check.cmd، وبعدين update.cmd --skip-scrape عشان يحمّل من غير scraping وبالتالي سريع، وبعدين Refresh في Power BI، وصفحة Performance، وشاشة Airflow، وpytest.</p><p>كل خطوة جنبها سهم بيفتح الشريحة اللي بتوري نفس الحاجة، لو الديمو اللايف وقف لأي سبب نكمل من الشريحة. علّموا على الخطوة لما تخلص عشان الزميل التاني يعرف احنا فين. والعلامات بتتحفظ في المتصفح.</p><p>ملاحظة: لو مفيش ملفات جديدة، update.cmd بيقول إن الـ warehouse محدّث وبيخلص في ثواني، وده كويس يتعرض.</p></aside>
+</section>
+
+<!-- ============ 32 Q&A ============ -->
+<section class="slide" id="s-qa" data-act="close" data-title="Questions we expect">
+  <div class="hd r" style="margin-bottom:20px"><div class="kicker">7 · Close · Q&amp;A</div><h2 class="h-title">Questions we <em>expect</em></h2></div>
+  <div class="qa r2" style="--i:2"><div class="qlist" id="qaList"></div><div class="glass qans" id="qaAns"></div></div>
+  <aside class="notes"><p>دي الأسئلة اللي متوقعين ييجوا من اللجنة، وإجاباتها من أرقام المشروع الحقيقية. اضغطوا على السؤال تظهر الإجابة، وتقدروا تستخدموا أسهم فوق وتحت للتنقل بين الأسئلة.</p><p>تنبيه: في سؤال الـ scraping الإجابة بتوضّح اللي عملناه تقنيًا، لكنها مش رأي قانوني، ولو سُئلنا نقول إننا بنلتزم بشروط كل موقع ونراجعها.</p></aside>
+</section>
+
+<!-- ============ 33 THANK YOU ============ -->
+<section class="slide thanks fadein" id="s-thanks" data-act="close" data-title="Thank you">
+  <div class="bgimg full" style="background-image:url(img/bg_aurora.jpg);opacity:.85"></div>
+  <div class="bgimg full" style="background-image:url(img/photo_boardroom.jpg);background-position:center;opacity:.5"></div>
+  <div class="frame2"></div>
+  <div class="abs tk">
+    <div class="kicker plain r" style="--i:1">DEPI graduation project · 2026</div>
+    <h1 class="r" style="--i:2">Thank <em>you</em></h1>
+    <p class="tkar r" lang="ar" dir="rtl" style="--i:3">شكرًا لحضراتكم، وتفضّلوا بأسئلتكم</p>
+    <div class="tkteam r2" id="tkTeam" style="--i:3"></div>
+    <div class="tklogos r2" style="--i:4">
+      <img class="big" src="img/cover_mcit.png" alt="Ministry of Communications and Information Technology"><img class="big" src="img/cover_rowad.png" alt="Rowad Misr Digital">
+      <span class="sep"></span>
+      <img src="img/src_wuzzuf.png" alt="Wuzzuf"><img src="img/src_jooble.png" alt="Jooble"><img src="img/src_forasna.png" alt="Forasna"><img src="img/src_bayt.png" alt="Bayt">
+      <span class="sep"></span>
+      <img src="img/tech_python.png" alt="Python"><img src="img/tech_docker.png" alt="Docker"><img src="img/tech_minio.png" alt="MinIO"><img src="img/tech_sqlserver.png" alt="SQL Server"><img src="img/tech_powerbi.png" alt="Power BI"><img src="img/tech_airflow.png" alt="Apache Airflow">
+    </div>
+  </div>
+  <aside class="notes"><p>شكرًا لحضراتكم. اتكلمنا عن مشروع Egypt Job Market Intelligence من أول جمع الإعلانات من 4 مواقع، لحد تقرير Power BI بيتحدّث بأمر واحد أو بجدول Airflow كل يوم.</p><p>كل واحد مننا يقول جملة قصيرة عن الجزء اللي اشتغل عليه، وبعدين نفتح الباب للأسئلة. ولو في سؤال عن حاجة مش فاكرينها، شريحة Q&amp;A فيها الأرقام الحقيقية، ومعاها القايمة اللي فاتت.</p></aside>
+</section>
+
+</div>
+<div id="topbar"></div>
+<div id="hud" role="toolbar" aria-label="Presentation controls"></div>
+<div id="ov" role="dialog" aria-label="Slide overview"><div style="display:flex;justify-content:space-between;align-items:center;max-width:1500px;margin:0 auto 22px"><h3>All slides</h3><button id="ovClose" class="btn" type="button">Close &middot; G</button></div><div class="acts"></div></div>
+<div id="notes" role="region" aria-label="Speaker notes"></div>
+<div id="hint" class="hint"></div>
+<div id="rot">For the best view, turn your phone sideways</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="engine.js"></script>
+<script src="content.js"></script>
+<script src="code.js"></script>
+<script src="viz.js"></script>
+<script src="slides1.js"></script>
+<script src="slides2.js"></script>
+<script src="slides3.js"></script>
+<script src="slides4.js"></script>
+<script src="slides5.js"></script>
+<script src="slides6.js"></script>
+<script src="boot.js"></script>
+
+</html>
